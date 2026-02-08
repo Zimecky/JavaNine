@@ -33,6 +33,7 @@ public class JavaEleven {
         System.out.println("data2.strip()#:" +data2.strip() + "#");
 
         Files.writeString(Paths.get("test.txt"), "someText");
-        Files.readString(Paths.get("test.txt"));
+        String result = Files.readString(Paths.get("test.txt"));
+        System.out.println(result);
     }
 }
