@@ -1,7 +1,12 @@
 package org.example;
 
+
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+
 public class JavaEleven {
-    public static void main(String[] args) {
+    public static void main(String[] args) throws IOException {
         //Java 11 - LTS
         System.out.println("".isBlank());
         System.out.println(" ".isBlank());
@@ -27,5 +32,7 @@ public class JavaEleven {
         System.out.println("data2.trim()#:" +data2.trim() + "#");
         System.out.println("data2.strip()#:" +data2.strip() + "#");
 
+        Files.writeString(Paths.get("test.txt"), "someText");
+        Files.readString(Paths.get("test.txt"));
     }
 }
