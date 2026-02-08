@@ -1,10 +1,8 @@
 package org.example;
 
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Map;
-import java.util.Optional;
+import java.util.*;
+import java.util.stream.Collectors;
 
 public class JavaTen {
 
@@ -28,10 +26,13 @@ public class JavaTen {
         List<String> fruitsCopied = List.copyOf(fruits);
         System.out.println("Copied List of fruits: " + fruitsCopied);
        // cannot be done -> fruitsCopied.add("Pineapple");
-
+/*
         Optional.ofNullable(null)
                 .orElseThrow(() -> new RuntimeException("Value is null"));
 
+  */
+        Set<String> collect = fruits.stream().collect(Collectors.toUnmodifiableSet());
+        //collect.add("Cannot be added");
     }
 
     private static Map<String, Map<String, List<String>>> someMap(){
